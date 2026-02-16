@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: wing-check
+  namespace: wing-check-apps
+  labels:
+    app: wing-check
+spec:
+  type: ClusterIP
+  selector:
+    app: wing-check
+  ports:
+    - port: 3000
+      targetPort: 3000
+      protocol: TCP

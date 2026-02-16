@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: wing-check
+  namespace: wing-check-apps
+  labels:
+    app: wing-check
+spec:
+  selector:
+    matchLabels:
+      app: wing-check
+  endpoints:
+    - port: "3000"
+      path: /api/metrics
+      interval: 30s
+  namespaceSelector:
+    matchNames:
+      - wing-check-apps

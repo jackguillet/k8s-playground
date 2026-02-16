@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: wing-check-config
+  namespace: wing-check-apps
+data:
+  NODE_ENV: "production"
+  BETTER_AUTH_URL: "http://wing-check.wing-check-apps.svc.cluster.local:3000"
